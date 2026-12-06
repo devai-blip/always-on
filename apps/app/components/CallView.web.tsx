@@ -8,6 +8,7 @@ import {
 import { Button } from './ui';
 import { color, radius, space } from '@/lib/theme';
 import type { CallViewProps } from './callTypes';
+import { BASE_PATH } from '@/lib/config';
 
 type E2eeRoom = Room & { setE2EEEnabled(enabled: boolean): Promise<void> };
 
@@ -16,7 +17,7 @@ export function CallView({ serverUrl, token, e2eeKey, mode, video, onLeave }: Ca
     if (!e2eeKey) return { room: new Room({ adaptiveStream: true, dynacast: true }), keyProvider: null };
     const kp = new ExternalE2EEKeyProvider();
     // the worker file is copied from livekit-client into /public (see README)
-    const worker = new Worker('/livekit-e2ee-worker.js');
+    const worker = new Worker(`${BASE_PATH}/livekit-e2ee-worker.js`);
     return { room: new Room({ adaptiveStream: true, dynacast: true, encryption: { keyProvider: kp, worker } }), keyProvider: kp };
   }, [e2eeKey]);
   const [ready, setReady] = useState(!e2eeKey);

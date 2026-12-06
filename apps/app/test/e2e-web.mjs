@@ -1,11 +1,30 @@
 // End-to-end check of the single-file web app against the live Supabase project.
 // Two people sign up, finish onboarding, get device keys, post, and chat end-to-end encrypted.
-// Usage: node test/e2e-web.mjs [path/to/always-on.html]
+// Usage: node test/e2e-web.mjs            -> serves dist/ under /always-on like GitHub Pages
+//        node test/e2e-web.mjs <file.html> -> the single-file build
+//        node test/e2e-web.mjs <https url> -> a live site
 import { chromium } from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs';
 import path from 'node:path';
 
-const file = path.resolve(process.argv[2] ?? 'dist-single/always-on.html');
-const url = 'file://' + file;
+let url, server;
+const arg = process.argv[2];
+if (arg && /^https?:/.test(arg)) url = arg;
+else if (arg) url = 'file://' + path.resolve(arg);
+else {
+  const dist = path.resolve('dist');
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ttf': 'font/ttf' };
+  server = http.createServer((req, res) => {
+    const u = decodeURIComponent(req.url.split('?')[0]);
+    if (!u.startsWith('/always-on')) { res.writeHead(404); return res.end(); }
+    let f = path.join(dist, u.slice('/always-on'.length));
+    if (!f.startsWith(dist) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(dist, '404.html');
+    res.writeHead(200, { 'Content-Type': types[path.extname(f)] ?? 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  }).listen(0);
+  url = `http://localhost:${server.address().port}/always-on/`;
+}
 const stamp = Date.now().toString(36);
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
 const shot = async (p, name) => p.screenshot({ path: `/tmp/e2e-${name}.png` });
@@ -27,9 +46,9 @@ async function person(tag) {
   p.on('response', async (r) => { if (r.status() >= 400) console.log(`[${tag} ${r.status()}]`, r.request().method(), r.url().replace(/^https:\/\/[^/]+/, '').slice(0, 160), (await r.text().catch(() => '')).slice(0, 300)); });
   p.on('console', (m) => { if (m.type() === 'error') console.log(`[${tag} console]`, m.text().slice(0, 300)); });
   await p.goto(url);
-  await p.getByText('Belum punya akun? Daftar').click();
+  await p.getByRole('tab', { name: 'Daftar' }).click();
   const email = `ao.e2e.${tag}.${stamp}@example.com`;
-  await p.getByLabel('Email').fill(email);
+  await p.getByRole('textbox', { name: 'Email' }).fill(email);
   await p.getByLabel('Kata sandi').fill('rahasia-kuat-123');
   await p.getByRole('button', { name: 'Daftar', exact: true }).click();
   await p.getByLabel('Username').waitFor({ timeout: 30000 });
@@ -122,14 +141,18 @@ try {
   step('b: decrypted a group message (sender keys)');
   await shot(b.p, 'group-b');
   await toChats(a.p); await a.p.waitForTimeout(1500); await shot(a.p, 'chats-a');
-  await a.p.getByRole('tab', { name: /Profil/ }).first().click(); await a.p.waitForTimeout(2500); await shot(a.p, 'profile-a');
+  a.p.on('response', async (r) => { if (r.url().includes('/rest/v1/posts?select=id')) console.log('[profile posts]', r.status(), (await r.text().catch(() => '')).slice(0, 200)); });
+  await a.p.getByRole('tab', { name: /Profil/ }).first().click();
+  await a.p.getByText(`Halo dari Always On`).first().waitFor({ timeout: 15000 });
+  step('a: own post listed on profile');
+  await shot(a.p, 'profile-a');
   await a.p.setViewportSize({ width: 390, height: 844 }); await a.p.waitForTimeout(1500); await shot(a.p, 'profile-a-phone');
 } catch (e) {
   failed = true;
   console.error('FAILED:', e.message.split('\n').slice(0, 14).join(' | '));
   for (const [i, c] of browser.contexts().entries()) for (const p of c.pages()) await shot(p, `fail-${i}`);
 } finally {
-  await browser.close();
+  await browser.close(); server?.close();
 }
 console.log(failed ? 'E2E FAILED' : 'E2E PASSED');
 process.exit(failed ? 1 : 0);

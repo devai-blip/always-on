@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 import { space, useColors } from '@/lib/theme';
 import { PostCard } from '@/components/PostCard';
 import { StoriesBar } from '@/components/StoriesBar';
-import { Empty, IconButton, Segmented } from '@/components/ui';
+import { Brand, Empty, Gradient, IconButton, Segmented } from '@/components/ui';
 
 export default function Home() {
   const t = useT();
@@ -36,12 +36,14 @@ export default function Home() {
   useEffect(() => {
     nav.setOptions({
       title: 'Always On',
+      headerTitle: () => <Brand size={28} />,
       headerRight: () => (
         <View style={{ flexDirection: 'row', gap: space.md, paddingRight: space.md }}>
           <IconButton label={t('tabs.search')} onPress={() => router.push('/search')} icon={<Ionicons name="search" size={22} color={c.text} />} />
           <IconButton label={t('tabs.live')} onPress={() => router.push('/live')} icon={<Ionicons name="radio" size={22} color={c.live} />} />
-          <IconButton label={t('tabs.notifications')} onPress={() => router.push('/notifications')} icon={<Ionicons name="notifications" size={22} color={c.text} />} />
-          <IconButton label={t('tabs.create')} onPress={() => router.push('/compose')} icon={<Ionicons name="add-circle" size={24} color={c.accentText} />} />
+          <IconButton label={t('tabs.notifications')} onPress={() => router.push('/notifications')} icon={<Ionicons name="notifications-outline" size={22} color={c.text} />} />
+          <IconButton label={t('tabs.create')} onPress={() => router.push('/compose')}
+            icon={<Gradient style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="add" size={20} color="#1A1203" /></Gradient>} />
         </View>
       ),
     });

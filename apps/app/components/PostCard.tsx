@@ -8,7 +8,7 @@ import { useSession } from '@/lib/session';
 import { useSettings } from '@/lib/settings';
 import { useT, timeAgo } from '@/lib/i18n';
 import { block, hiddenByWords, mute, react, repost, shareLink, toggleSave, type FullPost } from '@/lib/social';
-import { makeStyles, radius, space, useColors } from '@/lib/theme';
+import { family, makeStyles, radius, space, useColors } from '@/lib/theme';
 import { confirmAsync } from '@/lib/confirm';
 import { Avatar, Body, useMenu } from './ui';
 import { VideoPlayer } from './VideoPlayer';
@@ -63,7 +63,7 @@ export function PostCard({ post: initial, onChanged, compact }: { post: FullPost
       ) : null}
       <View style={s.head}>
         <Pressable onPress={() => router.push(`/u/${shown.author?.username}`)} style={s.head} accessibilityRole="link">
-          <Avatar path={shown.author?.avatar_path} name={shown.author?.display_name ?? shown.author?.username} size={36} />
+          <Avatar path={shown.author?.avatar_path} name={shown.author?.display_name ?? shown.author?.username} size={42} />
           <View>
             <Text style={s.name}>{shown.author?.display_name ?? shown.author?.username}{shown.author?.is_verified ? ' ✔︎' : ''}</Text>
             <Text style={s.meta}>@{shown.author?.username} · {timeAgo(shown.published_at ?? shown.created_at, settings.language)}
@@ -120,9 +120,10 @@ function Action({ icon, count, label, onPress, active, activeColor }: {
   const col = active ? activeColor ?? c.accent : c.textMuted;
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4, paddingRight: space.md }}>
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 10, marginRight: 4,
+        borderRadius: 999, backgroundColor: active ? 'rgba(255,90,95,0.12)' : pressed ? c.surfaceRaised : 'transparent', transform: [{ scale: pressed ? 0.94 : 1 }] })}>
       <Ionicons name={icon} size={20} color={col} />
-      {count !== undefined && count > 0 ? <Text style={{ color: col, fontSize: 13 }}>{count}</Text> : null}
+      {count !== undefined && count > 0 ? <Text style={{ color: col, fontSize: 13, fontWeight: '700' }}>{count}</Text> : null}
     </Pressable>
   );
 }
@@ -152,10 +153,10 @@ export function PostMedia({ post }: { post: FullPost }) {
 }
 
 const useStyles = makeStyles((c) => ({
-  card: { backgroundColor: c.surface, borderRadius: radius.lg, padding: space.md, gap: space.sm, borderWidth: 1, borderColor: c.border },
+  card: { backgroundColor: c.surface, borderRadius: radius.xl, padding: space.lg, gap: space.md, borderWidth: 1, borderColor: c.border, boxShadow: '0 8px 30px rgba(0,0,0,0.18)' } as never,
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  name: { color: c.text, fontWeight: '700' },
-  meta: { color: c.textMuted, fontSize: 13 },
-  actions: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  name: { color: c.text, fontWeight: '800', fontSize: 15, fontFamily: family },
+  meta: { color: c.textMuted, fontSize: 13, fontFamily: family },
+  actions: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginLeft: -10, marginBottom: -6 },
   sensitive: { alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.xl, backgroundColor: c.surfaceRaised, borderRadius: radius.md },
 }));

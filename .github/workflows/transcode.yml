@@ -11,14 +11,23 @@ jobs:
   drain:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # No service key saved yet -> every step is skipped and the run ends green (no failure e-mails).
+    env: { HAS_KEY: "${{ secrets.SUPABASE_SERVICE_ROLE_KEY != '' }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - if: env.HAS_KEY != 'true'
+        run: echo "SUPABASE_SERVICE_ROLE_KEY secret not set - video worker idle."
+      - if: env.HAS_KEY == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_KEY == 'true'
+        uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
-      - run: npm install --no-audit --no-fund && npx tsc -p tsconfig.json
+      - if: env.HAS_KEY == 'true'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+      - if: env.HAS_KEY == 'true'
+        run: npm install --no-audit --no-fund && npx tsc -p tsconfig.json
         working-directory: workers/transcoder
-      - run: node dist/worker.js
+      - if: env.HAS_KEY == 'true'
+        run: node dist/worker.js
         working-directory: workers/transcoder
         env:
           DRAIN: 'true'

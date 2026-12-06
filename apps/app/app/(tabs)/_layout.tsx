@@ -3,7 +3,7 @@ import { Redirect, Tabs } from 'expo-router';
 import { useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSession } from '@/lib/session';
-import { useColors } from '@/lib/theme';
+import { family, space, useColors } from '@/lib/theme';
 import { useT } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { onIncoming } from '@/lib/e2ee';
@@ -29,12 +29,20 @@ export default function TabsLayout() {
   if (profile && !profile.onboarded) return <Redirect href="/onboarding" />;
   if (e2ee !== 'loading' && e2ee !== 'ready') return <Redirect href="/setup-device" />;
   const wide = width >= 900;
-  const icon = (name: Icon) => ({ color, size }: { color: unknown; size: number }) => <Ionicons name={name} color={color as string} size={size} />;
+  const icon = (name: Icon) => ({ color, size, focused }: { color: unknown; size: number; focused: boolean }) => (
+    <Ionicons name={(focused ? name : `${name}-outline`) as Icon} color={color as string} size={size} />
+  );
   return (
     <Tabs screenOptions={{
-      headerStyle: { backgroundColor: c.bg }, headerTintColor: c.text, headerTitleStyle: { fontWeight: '700' },
-      tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, borderRightColor: c.border },
+      headerStyle: { backgroundColor: c.bg, borderBottomColor: c.border } as never, headerShadowVisible: false, headerTintColor: c.text,
+      headerTitleStyle: { fontWeight: '800', fontFamily: family },
+      tabBarStyle: wide
+        ? { backgroundColor: c.surface, borderRightColor: c.border, width: 250, paddingTop: space.lg }
+        : { backgroundColor: c.glass, borderTopColor: c.border, height: 64, paddingTop: 6 },
       tabBarActiveTintColor: c.accentText, tabBarInactiveTintColor: c.textMuted, sceneStyle: { backgroundColor: c.bg },
+      tabBarActiveBackgroundColor: wide ? 'rgba(255,176,32,0.12)' : undefined,
+      tabBarItemStyle: wide ? { borderRadius: 14, marginHorizontal: 10, marginVertical: 2 } : undefined,
+      tabBarLabelStyle: { fontWeight: '700', fontFamily: family, fontSize: wide ? 15 : 11 },
       tabBarPosition: wide ? 'left' : 'bottom', tabBarVariant: wide ? 'material' : 'uikit', tabBarLabelPosition: wide ? 'beside-icon' : 'below-icon',
     }}>
       <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarLabel: t('tabs.home'), tabBarIcon: icon('home'), tabBarBadge: unread ? Math.min(unread, 99) : undefined,

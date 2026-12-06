@@ -9,7 +9,7 @@ import { useSettings } from '@/lib/settings';
 import { useT, timeAgo } from '@/lib/i18n';
 import { block, follow, mute, postsByIds, shareLink, unblock, unfollow, type FullPost } from '@/lib/social';
 import { makeStyles, radius, space, useColors } from '@/lib/theme';
-import { Avatar, Body, Button, Empty, ErrorText, IconButton, Segmented, useMenu } from './ui';
+import { Avatar, Body, Button, Empty, ErrorText, Gradient, IconButton, Segmented, useMenu } from './ui';
 import { PostCard } from './PostCard';
 import { VideoCard } from './VideoCard';
 import { ReportSheet, type ReportTarget } from './ReportSheet';
@@ -98,9 +98,10 @@ export function ProfileView({ username, userId }: { username?: string; userId?: 
 
   const header = (
     <View style={{ gap: space.md }}>
-      {p.banner_path ? <Image source={{ uri: imageUrl(p.banner_path) }} style={s.banner} /> : null}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.lg }}>
-        <Avatar path={p.avatar_path} name={p.display_name ?? p.username} size={84} />
+      {p.banner_path ? <Image source={{ uri: imageUrl(p.banner_path) }} style={s.banner} />
+        : <Gradient colors={['#2B1B4A', '#FF8A2B', '#FFC23D']} style={[s.banner, { opacity: 0.9 }]} />}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: space.lg, marginTop: -48, paddingHorizontal: space.sm }}>
+        <Avatar path={p.avatar_path} name={p.display_name ?? p.username} size={96} ring />
         <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-around' }}>
           <Stat n={stats.posts} label={t('profile.posts')} />
           <Stat n={stats.followers} label={t('profile.followers')} onPress={() => router.push({ pathname: '/follows/[userId]', params: { userId: p.id, type: 'followers' } })} />
@@ -171,7 +172,7 @@ function Stat({ n, label, onPress }: { n: number; label: string; onPress?: () =>
 }
 
 const useS = makeStyles((c) => ({
-  banner: { width: '100%', aspectRatio: 3, borderRadius: radius.lg, backgroundColor: c.surfaceRaised },
+  banner: { width: '100%', aspectRatio: 3.2, borderRadius: radius.xl, backgroundColor: c.surfaceRaised },
   name: { color: c.text, fontSize: 20, fontWeight: '800' },
   meta: { color: c.textMuted, fontSize: 13 },
   statN: { color: c.text, fontSize: 18, fontWeight: '800' },

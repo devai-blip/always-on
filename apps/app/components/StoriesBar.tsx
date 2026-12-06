@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { useSession } from '@/lib/session';
 import { useT } from '@/lib/i18n';
 import { space, useColors } from '@/lib/theme';
-import { Avatar } from './ui';
+import { Avatar, Gradient } from './ui';
 
 interface Row { author_id: string; author: { username: string; display_name: string | null; avatar_path: string | null } | null }
 
@@ -38,15 +38,17 @@ export function StoriesBar() {
         <View>
           <Avatar path={profile?.avatar_path} name={profile?.display_name ?? profile?.username} size={60} />
           <Pressable onPress={() => router.push('/story/new')} accessibilityLabel={t('story.new')}
-            style={{ position: 'absolute', right: -2, bottom: -2, backgroundColor: c.accent, borderRadius: 12, width: 24, height: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: c.bg }}>
-            <Text style={{ color: c.onAccent, fontWeight: '900' }}>+</Text>
+            style={{ position: 'absolute', right: -2, bottom: -2, borderRadius: 13, borderWidth: 2, borderColor: c.bg, overflow: 'hidden' }}>
+            <Gradient style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ color: c.onAccent, fontWeight: '900', marginTop: -1 }}>+</Text>
+            </Gradient>
           </Pressable>
         </View>
         <Text style={{ color: c.textMuted, fontSize: 12 }} numberOfLines={1}>{t('story.yours')}</Text>
       </Pressable>
       {authors.map((a) => (
         <Pressable key={a.author_id} onPress={() => router.push(`/story/${a.author_id}`)} style={{ alignItems: 'center', gap: 4, width: 68 }}>
-          <Avatar path={a.author?.avatar_path} name={a.author?.display_name ?? a.author?.username} size={60} ring={!seen.has(a.author_id)} />
+          <Avatar path={a.author?.avatar_path} name={a.author?.display_name ?? a.author?.username} size={64} ring={!seen.has(a.author_id)} />
           <Text style={{ color: c.text, fontSize: 12 }} numberOfLines={1}>{a.author?.username}</Text>
         </Pressable>
       ))}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -17,12 +17,21 @@ import { useSettings } from '@/lib/settings';
 import { radius, space, useColors } from '@/lib/theme';
 import { Attachment } from '@/components/Attachment';
 import { VoiceButton } from '@/components/VoiceButton';
-import { Body, Button, Center, ErrorText, IconButton, Loading, Notice, useMenu } from '@/components/ui';
+import { Body, Button, Center, ErrorText, Gradient, IconButton, Loading, Notice, useMenu } from '@/components/ui';
 
 interface Member { user_id: string; role: string; accepted: boolean; profile: { username: string; display_name: string | null; avatar_path: string | null } | null }
 interface Conv { id: string; kind: 'direct' | 'group' | 'channel'; title: string | null; disappear_seconds: number | null; members: Member[] }
 type Receipt = { user_id: string; delivered_at: string | null; read_at: string | null };
 const EMOJI = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+
+/** Chat bubble: mine in the brand gradient, theirs on a raised surface. */
+function Bubble({ own, children }: { own: boolean; children: React.ReactNode }) {
+  const c = useColors();
+  const shape = { borderRadius: 20, borderBottomRightRadius: own ? 6 : 20, borderBottomLeftRadius: own ? 20 : 6, paddingHorizontal: 14, paddingVertical: 9, gap: 4 };
+  return own
+    ? <Gradient style={[shape, { boxShadow: '0 6px 18px rgba(255,122,47,0.25)' } as never]}>{children}</Gradient>
+    : <View style={[shape, { backgroundColor: c.bubbleTheirs, borderWidth: 1, borderColor: c.border }]}>{children}</View>;
+}
 
 /** Message text with @mentions highlighted; a mention of me is bold. */
 function RichText({ text, me, color, accent }: { text: string; me?: string; color: string; accent: string }) {
@@ -233,7 +242,7 @@ export default function ChatScreen() {
             <Pressable onLongPress={() => openMenu(m)} delayLongPress={300} style={{ alignSelf: own ? 'flex-end' : 'flex-start', maxWidth: '82%' }}
               accessibilityHint={t('chat.react')}>
               {!own && conv.kind !== 'direct' ? <Text style={{ color: c.accentText, fontSize: 12, fontWeight: '700', marginLeft: 6 }}>{nameOf(m.senderId)}</Text> : null}
-              <View style={{ backgroundColor: own ? c.bubbleMine : c.bubbleTheirs, borderRadius: radius.lg, padding: space.sm, gap: 4 }}>
+              <Bubble own={own}>
                 {reply ? (
                   <View style={{ borderLeftWidth: 3, borderColor: c.accent, paddingLeft: 6, opacity: 0.85 }}>
                     <Text style={{ color: c.accentText, fontSize: 12, fontWeight: '700' }}>{nameOf(reply.senderId)}</Text>
@@ -243,13 +252,13 @@ export default function ChatScreen() {
                 {p?.t === 'text' && p.forwarded ? <Text style={{ color: c.textMuted, fontSize: 12, fontStyle: 'italic' }}>↪ {t('chat.forwarded')}</Text> : null}
                 {m.deleted ? <Text style={{ color: c.textMuted, fontStyle: 'italic' }}>{t('chat.deleted')}</Text>
                   : !p ? <Text style={{ color: c.textMuted, fontStyle: 'italic' }}>🔒 {t('chat.waitingKey')}</Text>
-                  : p.t === 'text' ? <RichText text={p.text} me={mine?.profile?.username} color={c.text} accent={c.accentText} />
+                  : p.t === 'text' ? <RichText text={p.text} me={mine?.profile?.username} color={own ? '#1A1203' : c.text} accent={own ? '#5A2A00' : c.accentText} />
                   : p.t === 'media' ? <><Attachment p={p} />{p.caption ? <Text style={{ color: c.text }}>{p.caption}</Text> : null}</>
                   : p.t === 'system' ? <Text style={{ color: c.textMuted }}>{p.text}</Text> : null}
-                <Text style={{ color: c.textMuted, fontSize: 11, alignSelf: 'flex-end' }}>
+                <Text style={{ color: own ? 'rgba(26,18,3,0.72)' : c.textMuted, fontSize: 11, alignSelf: 'flex-end' }}>
                   {m.edited ? `${t('chat.edited')} · ` : ''}{timeAgo(m.createdAt, settings.language)} {tick(m)}
                 </Text>
-              </View>
+              </Bubble>
               {reacts.length ? (
                 <View style={{ flexDirection: 'row', gap: 4, alignSelf: own ? 'flex-end' : 'flex-start', marginTop: -4 }}>
                   {Object.entries(counts).map(([e, n]) => (
