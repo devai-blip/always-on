@@ -1,0 +1,182 @@
+feature,area,priority,original,clone,notes
+Daftar dengan nomor HP + OTP,auth,must,yes,partial,"[WA,TG,TT] SMS OTP berbayar; diganti kode masuk lewat email (gratis)"
+Daftar dengan email + sandi,auth,must,yes,yes,"[IG,X,TT,YT] | kode sekali pakai lewat email, tanpa sandi fungsi signup: akun langsung aktif, 5/IP/jam"
+Masuk dengan Google / Apple,auth,must,yes,partial,"[IG,TT,X,YT] Google siap (aktifkan di dashboard, gratis); Apple butuh akun developer berbayar"
+Verifikasi usia saat daftar dan mode remaja,auth,must,yes,yes,"[IG,TT,YT] wajib PP Tunas: tunda akses < 16 + verifikasi usia"
+Setup profil: nama username foto bio,auth,must,yes,yes,[semua] cek ketersediaan username langsung | foto profil belum
+Pilih minat dan ikuti akun saat onboarding,auth,should,yes,no,"[TT,X,IG]"
+Temukan teman dari kontak HP,auth,should,yes,no,"[WA,TG,IG] izin kontak opsional"
+Lupa sandi / pemulihan akun,auth,must,yes,yes,[semua] tautan reset email
+Verifikasi dua langkah (2FA),auth,must,yes,yes,[semua] OTP aplikasi + kode cadangan TOTP
+Passkey,auth,could,yes,no,"[WA,X,YT]"
+Login web lewat scan QR dari HP,auth,should,yes,yes,"[WA,TG] | tautkan perangkat via QR; web memakai kode teks tautkan perangkat via QR"
+Multi-akun / ganti akun,auth,could,yes,no,"[IG,TT,X,YT]"
+App shell web 3 kolom + mobile bottom nav,shell,must,yes,yes,"[X,IG web] web + Android + iOS | tab bawah di semua platform tab kiri di layar lebar, bawah di HP"
+Tema gelap / terang,shell,must,yes,yes,[semua] | gelap saja
+Bahasa Indonesia + Inggris,shell,must,yes,yes,[semua] | Indonesia saja Inggris sebagian
+Mode offline: baca cache + antre kirim,shell,should,yes,no,"[WA,TG]"
+Profil publik dengan grid post / tab per format,profile,must,yes,yes,"[IG,TT,YT,X]"
+Edit profil: banner link musik profil,profile,should,yes,partial,"[X,YT,TG] musik profil TG 2026 banner + link; musik belum"
+Ikuti / berhenti ikuti,social,must,yes,yes,"[IG,TT,X,YT=subscribe]"
+Akun privat + permintaan ikut,social,must,yes,yes,"[IG,X,TT]"
+Daftar pengikut / mengikuti,social,must,yes,yes,"[IG,TT,X]"
+Hapus pengikut,social,should,yes,yes,"[IG,X]"
+Blokir akun,safety,must,yes,yes,[semua] | tabel + aturan; layar belum
+Bisukan akun / chat,safety,must,yes,yes,"[IG,X,WA,TG]"
+Batasi (restrict) akun,safety,could,yes,no,[IG]
+Lencana terverifikasi,profile,could,yes,no,"[IG,X,YT,TT]"
+QR profil,profile,could,yes,no,"[IG,TG,WA]"
+Beranda feed: Untukmu + Mengikuti,feed,must,yes,yes,"[IG,X,TT] | feed terbaru; ranking belum"
+Post foto tunggal,feed,must,yes,yes,[IG]
+Post carousel multi foto/video,feed,must,yes,yes,"[IG,TT foto] susun ulang setelah terbit (IG 2026) hingga 20 foto"
+Post teks pendek,feed,must,yes,yes,[X]
+Thread (rangkaian post),feed,should,yes,no,[X]
+Poll di post,feed,should,yes,no,"[X,YT post]"
+Editor foto: crop filter alt text,feed,must,yes,partial,[IG] crop + alt text; filter belum
+Tag orang dan lokasi di post,feed,should,yes,no,"[IG,TT]"
+Like (ketuk dua kali),feed,must,yes,yes,"[IG,TT,X]"
+Komentar + balasan bercabang,feed,must,yes,partial,[semua] komentar; cabang belum
+Like komentar + sematkan komentar,feed,should,yes,no,"[IG,TT,YT]"
+Repost,feed,must,yes,yes,"[X,IG,TT] Repost Notes TT 2026 + kutip"
+Quote post,feed,should,yes,yes,[X]
+Bagikan post ke chat / salin link,feed,must,yes,yes,[semua]
+Simpan / bookmark,feed,must,yes,yes,"[IG,X,TT,YT]"
+Koleksi bersama,feed,could,yes,no,"[TT Shared Collection 2026,IG]"
+Edit post setelah terbit,feed,should,yes,no,"[IG,X Premium]"
+Jadwalkan post,feed,could,yes,yes,"[IG,YT,X]"
+Matikan komentar / jumlah like,feed,should,yes,yes,"[IG,TT,YT]"
+Konten sensitif ditutup + filter,safety,must,yes,yes,"[X,IG,TT]"
+Story / status 24 jam: foto video teks,story,must,yes,partial,"[IG,WA,TG] foto + teks; video belum"
+Stiker story: mention poll kuis link musik,story,should,yes,no,"[IG,TG] musik berlisensi: skip -> suara bebas royalti"
+Audiens story: teman dekat / kustom,story,should,yes,yes,"[IG,WA,TG] audiens ganda IG Plus teman dekat"
+Daftar penonton story + balasan ke DM,story,must,yes,yes,"[IG,WA,TG]"
+Sorotan (highlight) di profil,story,could,yes,no,"[IG,TG]"
+Live di story,story,could,yes,no,[TG live stories]
+Feed video vertikal geser (Untukmu / Mengikuti),short-video,must,yes,yes,"[TT,IG Reels,YT Shorts]"
+Upload video pendek dari galeri,short-video,must,yes,yes,"[TT,IG,YT]"
+Kamera multi-klip: timer kecepatan,short-video,should,yes,no,[TT]
+Editor video: trim teks stiker,short-video,must,yes,partial,"[TT,IG Edits] trim, teks, bisukan; stiker belum"
+Teks otomatis (auto caption),short-video,should,yes,no,"[TT,IG,YT]"
+Efek & filter AR,short-video,could,yes,no,"[TT,IG]"
+Suara: pakai suara video lain + halaman suara,short-video,should,yes,no,"[TT,IG]"
+Voiceover,short-video,could,yes,no,"[TT,IG]"
+Duet / stitch / remix,short-video,could,yes,no,"[TT,IG,YT]"
+Draf video,short-video,should,yes,no,"[TT,IG]"
+Pengaturan posting: sampul privasi izin duet,short-video,must,yes,partial,[TT] sampul + privasi; duet belum
+Komentar stiker / foto / video / suara,short-video,could,yes,no,[TT 2026]
+Seri / episode video pendek,short-video,could,yes,no,"[YT Shorts series 2026,TT Drama]"
+Beranda Tonton: rekomendasi video panjang + chip kategori,long-video,must,yes,yes,[YT]
+Upload video panjang resumable + proses HLS,long-video,must,yes,yes,"[YT] kualitas adaptif | tus 6 MB + FFmpeg 240p-1080p, teruji"
+Halaman tonton: player kualitas kecepatan fullscreen,long-video,must,yes,yes,[YT] | HLS adaptif + kontrol bawaan HLS 240p–720p
+Like / dislike video,long-video,must,yes,yes,[YT]
+Halaman channel dengan tab,long-video,must,yes,yes,[YT]
+Subscribe + lonceng notifikasi,long-video,must,yes,partial,[YT] ikuti + lonceng; notifikasi video baru belum
+Thumbnail kustom,long-video,must,yes,yes,[YT] | poster otomatis dari detik ke-1
+Bab (chapters),long-video,should,yes,no,[YT]
+Subtitle unggah + otomatis,long-video,should,yes,no,[YT]
+Visibilitas publik / tidak publik / privat + jadwal tayang,long-video,must,yes,yes,[YT]
+Playlist,long-video,should,yes,no,[YT]
+Tonton nanti + riwayat + lanjutkan menonton,long-video,must,yes,yes,[YT]
+Feed langganan,long-video,should,yes,no,[YT]
+Picture-in-picture / mini player,long-video,should,yes,partial,[YT] | PiP bawaan expo-video di HP PiP browser
+Putar di latar belakang + unduh offline,long-video,could,yes,no,[YT Premium]
+A/B test thumbnail/judul,creator,could,yes,no,[YT 2026]
+Custom feed dari prompt,long-video,could,yes,no,[YT 2026]
+Live streaming dari HP / web,live,should,yes,yes,"[TT,YT,IG]"
+Live chat + slow mode + moderator,live,should,yes,yes,"[YT,TT] | batas 1/detik, host hapus pesan; UI slow mode belum host hapus pesan"
+Rekaman live jadi video,live,could,yes,no,"[YT,TT]"
+Co-host live,live,could,yes,no,"[TT,YT,IG]"
+Stream key RTMP untuk OBS,live,could,yes,no,"[YT,TT]"
+Daftar chat dengan filter / arsip / pin,chat,must,yes,yes,"[WA,TG]"
+Chat 1-1 realtime,chat,must,yes,yes,"[WA,TG,IG DM,XChat]"
+Status pesan: terkirim / diterima / dibaca,chat,must,yes,yes,"[WA,TG]"
+Indikator mengetik + online / terakhir dilihat,chat,must,yes,partial,"[WA,TG] mengetik; terakhir dilihat di profil"
+Kirim foto / video / dokumen,chat,must,yes,yes,"[WA,TG] | foto terenkripsi; video/dokumen belum terenkripsi, hingga 100 MB"
+Voice note + transkrip,chat,must,yes,partial,"[WA,TG] transkrip = should voice note; transkrip belum"
+Balas / kutip pesan,chat,must,yes,yes,"[WA,TG]"
+Reaksi emoji pada pesan,chat,must,yes,yes,"[WA,TG,IG]"
+Edit pesan,chat,should,yes,yes,"[WA,TG,XChat]"
+Hapus untuk semua,chat,must,yes,yes,"[WA,TG,XChat]"
+Teruskan pesan,chat,must,yes,yes,"[WA,TG]"
+Sematkan pesan,chat,should,yes,no,"[WA,TG]"
+Pesan sementara (disappearing) + sekali lihat,chat,should,yes,partial,"[WA,TG,XChat,IG] pesan sementara; sekali lihat belum"
+Enkripsi end-to-end chat 1-1 + verifikasi kode,chat,must,yes,yes,"[WA,XChat,TG secret chat] | AO-E2E v1 + kode keamanan 60 digit"
+Blokir screenshot di chat,chat,could,yes,no,"[XChat,TG]"
+Emoji / stiker / GIF picker,chat,must,yes,partial,"[WA,TG] emoji keyboard; stiker/GIF belum"
+Buat stiker sendiri / stiker teks,chat,could,yes,no,"[WA 2026,TG]"
+Bagikan lokasi + live location,chat,should,yes,no,"[WA,TG]"
+Bagikan kontak,chat,could,yes,no,"[WA,TG]"
+Pesan tersimpan (chat dengan diri sendiri),chat,should,yes,no,"[TG,WA]"
+Cari dalam chat,chat,must,yes,yes,"[WA,TG]"
+Folder chat,chat,could,yes,no,[TG]
+Pesan terjadwal / berulang,chat,could,yes,no,[TG]
+Permintaan pesan dari non-pengikut,chat,must,yes,yes,"[IG,X,TT]"
+Chat multi-perangkat tersinkron,chat,must,yes,yes,"[TG,WA linked devices] | QR + sinkron 500 pesan terakhir"
+Buat grup + undang anggota,groups,must,yes,yes,"[WA,TG] | RPC siap, layar buat grup belum E2E sender keys"
+Admin grup: peran + izin,groups,must,yes,yes,"[WA,TG] | peran di DB, layar belum"
+Link undangan + persetujuan masuk,groups,must,yes,yes,"[WA,TG]"
+Mention di grup,groups,must,yes,yes,"[WA,TG] saran @anggota + sorotan; pesan tetap E2E"
+Poll di chat,groups,should,yes,no,"[WA,TG]"
+Acara + pengingat acara di grup,groups,could,yes,no,[WA 2026]
+Tag anggota (member tags),groups,could,yes,no,"[WA 2026,TG 2026]"
+Topik / forum di grup besar,groups,could,yes,no,[TG]
+Pesan sambutan anggota baru,groups,could,yes,no,[TG 2026]
+Pindah kepemilikan grup,groups,should,yes,yes,[TG 2026]
+Riwayat pesan untuk anggota baru,groups,could,yes,no,"[TG,WA]"
+Channel broadcast satu arah,channels,should,yes,yes,"[WA,TG] | RPC + baca/kirim admin, layar buat belum E2E sender keys"
+Direktori / pencarian channel,channels,should,yes,no,"[WA,TG]"
+Reaksi + komentar di post channel,channels,should,yes,no,"[TG,WA]"
+Komunitas: kumpulan grup + pengumuman,channels,could,yes,no,"[WA,TG Communities 2026]"
+Voice chat / ruang suara di grup,groups,could,yes,no,"[TG,WA,X Spaces]"
+Panggilan suara 1-1,calls,should,yes,yes,"[WA,TG,XChat] | LiveKit + E2EE media"
+Panggilan video 1-1,calls,should,yes,yes,"[WA,TG,XChat] | LiveKit + E2EE media"
+Panggilan grup,calls,could,yes,yes,"[WA,TG] | ruang mendukung banyak peserta; UI sederhana P2P mesh"
+Berbagi layar saat panggilan,calls,could,yes,no,"[WA,TG]"
+Riwayat panggilan + link panggilan,calls,should,yes,no,[WA]
+Pesan panggilan tak terjawab,calls,could,yes,no,[WA 2025]
+Pencarian: akun post video tagar,discover,must,yes,yes,[semua]
+Halaman jelajah grid,discover,should,yes,no,"[IG,TT]"
+Trending topik / tagar,discover,should,yes,yes,"[X,TT]"
+Halaman tagar,discover,should,yes,yes,"[IG,TT,X]"
+Peta konten / lokasi teman,discover,could,yes,no,"[IG map,TT map]"
+Halaman aktivitas / notifikasi,notifications,must,yes,yes,[semua]
+Push notification Android / iOS / web,notifications,must,yes,yes,[semua] Web Push + Expo; iPhone lewat PWA
+Notifikasi digabung (A dan 12 lainnya),notifications,should,yes,no,"[IG,X]"
+Pengaturan notifikasi per jenis / per chat,notifications,must,yes,yes,[semua]
+Privasi: siapa bisa DM komentar mention telepon,settings,must,yes,yes,[semua]
+Sembunyikan terakhir dilihat / centang dibaca,settings,should,yes,yes,"[WA,TG]"
+Sesi aktif + keluarkan perangkat,settings,must,yes,yes,"[TG,WA,IG] | cabut perangkat chat"
+Kata tersembunyi / filter komentar,settings,should,yes,yes,"[IG,TT,X]"
+Waktu layar / pengingat istirahat,settings,should,yes,yes,"[IG,TT,YT]"
+Pendampingan keluarga / tautkan ortu,settings,must,yes,yes,"[TT,IG,YT] PP Tunas"
+Unduh data saya,settings,should,yes,yes,[semua] UU PDP
+Hapus akun dengan masa tenggang,settings,must,yes,yes,[semua] syarat store + UU PDP 14 hari
+Data & penyimpanan: unduh otomatis,settings,could,yes,no,"[WA,TG]"
+Laporkan konten / akun / pesan,safety,must,yes,yes,[semua] PP Tunas: mekanisme pelaporan
+Status akun + banding,safety,should,yes,no,"[IG,TT,YT]"
+Catatan komunitas,safety,could,yes,no,"[X Community Notes,TT Footnotes]"
+Antrean moderasi admin,admin,must,no,yes,internal Always On: menindak laporan
+Deteksi materi eksploitasi anak (hash matching),admin,must,no,partial,internal Always On: kewajiban hukum infrastruktur siap; daftar hash butuh program resmi
+Rate limit anti-spam (follow / pesan / komentar),admin,must,no,yes,internal Always On | chat live + upload
+Studio: daftar konten + analitik,creator,should,yes,no,"[YT Studio,TT,IG insights]"
+Moderasi komentar oleh kreator,creator,should,yes,no,"[YT,IG,TT]"
+Bot / asisten AI di chat,bots,could,yes,no,"[TG bots,WA Meta AI]"
+Ringkasan AI channel / chat,bots,could,yes,no,[TG 2026] hanya untuk chat non-E2E
+Langganan premium Always On,monetization,could,yes,no,"[X Premium,YT Premium,TG Premium,IG Plus]"
+Member kreator berbayar,monetization,could,yes,no,"[YT,TT,IG,X]"
+Gift / tip / Super Chat,monetization,could,yes,no,"[YT,TT,TG Stars]"
+Dompet koin + penarikan dana kreator,monetization,could,yes,no,"[TT,YT] butuh payment gateway lokal"
+Tag produk + checkout,commerce,could,yes,no,"[TT Shop,IG,YT]"
+Profil bisnis + katalog + balasan cepat,commerce,could,yes,no,"[WA Business,TG Business]"
+Satu identitas lintas semua format,shell,must,no,yes,khas Always On
+Feed gabungan: post foto teks pendek panjang dalam satu beranda,feed,should,no,yes,khas Always On
+Landing page + halaman legal,web,must,yes,yes,[semua] Ketentuan Privasi Pedoman Komunitas Kebijakan Anak
+Katalog musik berlisensi,short-video,could,yes,skip,lisensi label musik bukan bagian produk yang bisa dibangun ulang
+Jaringan pengguna + graf pertemanan asli,social,could,yes,skip,milik app asli; Always On mulai dari nol
+Sambung akun IG / TT / WA asli ke Always On,integrations,could,yes,skip,tidak tersedia lewat API resmi untuk keperluan ini
+Ads manager + jaringan iklan,monetization,could,yes,skip,skala besar; mungkin nanti
+Booking hotel / perjalanan (TikTok GO),commerce,could,yes,skip,kemitraan bisnis
+Siaran eksklusif (Coachella YT),long-video,could,yes,skip,kontrak konten
+Gift NFT / blockchain,monetization,could,yes,skip,TG; di luar cakupan + risiko regulasi
+App jam tangan / smart TV,shell,could,yes,skip,perangkat keras / ekosistem; nanti
+Meta Verified / langganan lintas app Meta,monetization,could,yes,skip,milik ekosistem Meta

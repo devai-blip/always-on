@@ -1,0 +1,19 @@
+{
+  "name": "@always-on/e2ee",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AO-E2E v1: multi-device end-to-end encryption for Always On chat (libsodium)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "@types/libsodium-wrappers-sumo": "^0.7.8",
+    "tsx": "^4.19.0",
+    "typescript": "~5.8.3",
+    "@types/node": "^22.0.0"
+  }
+}

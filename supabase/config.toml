@@ -1,0 +1,9 @@
+# Supabase CLI config (only the parts Always On changes; `supabase init` adds the rest).
+project_id = "always-on"
+
+[functions.livekit-token]
+verify_jwt = true
+
+[functions.livekit-webhook]
+# LiveKit signs its webhooks itself; the function verifies that signature.
+verify_jwt = false

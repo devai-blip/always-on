@@ -1,0 +1,24 @@
+{
+  "name": "always-on",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "workers/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test -w @always-on/e2ee && npm run test -w @always-on/transcoder && bash supabase/tests/run_local.sh && tsx --test supabase/functions/_shared/grants.test.ts supabase/functions/_shared/webpush.test.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:p2p": "node apps/app/test/p2p.test.mjs",
+    "build:web": "npm run build:web -w @always-on/app",
+    "test:e2e-web": "node apps/app/test/e2e-web.mjs apps/app/dist-single/always-on.html"
+  },
+  "devDependencies": {
+    "http_ece": "^1.2.1",
+    "livekit-server-sdk": "^2.20.1",
+    "playwright": "^1.63.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.8.3"
+  }
+}

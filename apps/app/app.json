@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Always On",
+    "slug": "always-on",
+    "scheme": "alwayson",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "app.alwayson.client",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Always On memakai kamera untuk panggilan video, siaran langsung, dan memindai kode tautan perangkat.",
+        "NSMicrophoneUsageDescription": "Always On memakai mikrofon untuk panggilan dan siaran langsung.",
+        "NSPhotoLibraryUsageDescription": "Always On membuka galeri untuk memilih video yang akan diunggah.",
+        "UIBackgroundModes": [
+          "audio",
+          "voip"
+        ]
+      }
+    },
+    "android": {
+      "package": "app.alwayson.client",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.FOREGROUND_SERVICE_CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-video",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Always On memakai kamera untuk panggilan video dan memindai kode tautan perangkat."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Always On membuka galeri untuk memilih video yang akan diunggah."
+        }
+      ],
+      "@livekit/react-native-expo-plugin",
+      "react-native-libsodium",
+      "expo-audio",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "baseUrl": "/always-on"
+    }
+  }
+}

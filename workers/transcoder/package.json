@@ -1,0 +1,20 @@
+{
+  "name": "@always-on/transcoder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Always On video worker: source upload -> FFmpeg HLS ladder (240p-1080p) -> storage",
+  "type": "module",
+  "main": "dist/worker.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/worker.js",
+    "dev": "tsx src/worker.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.8.3"
+  }
+}
