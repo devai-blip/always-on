@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Stack, router } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -20,7 +20,11 @@ export default function NewChat() {
   const [title, setTitle] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const seq = useRef(0);
   useEffect(() => {
+    // only the newest request may fill the list (an older, slower one must not wipe the results)
+    const mine = ++seq.current;
+    const show = (rows: P[]) => { if (mine === seq.current) setPeople(rows); };
     const h = setTimeout(async () => {
       if (q.trim().length < 2) {
         // suggestions: people I follow
@@ -28,11 +32,11 @@ export default function NewChat() {
         const { data } = await supabase.from('follows').select('followee_id').eq('follower_id', u.user!.id).eq('status', 'active').limit(50);
         const ids = (data ?? []).map((x) => x.followee_id);
         const { data: ps } = ids.length ? await supabase.from('profiles').select('id, username, display_name, avatar_path').in('id', ids) : { data: [] };
-        setPeople((ps ?? []) as P[]);
+        show((ps ?? []) as P[]);
         return;
       }
       const { data } = await supabase.rpc('search_profiles', { p_q: q.trim().replace(/^@/, ''), p_limit: 30 });
-      setPeople((data ?? []) as P[]);
+      show((data ?? []) as P[]);
     }, 250);
     return () => clearTimeout(h);
   }, [q]);
